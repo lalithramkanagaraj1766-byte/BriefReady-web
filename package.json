@@ -1,0 +1,14 @@
+{
+  "name": "briefready",
+  "version": "1.0.0",
+  "private": true,
+  "description": "BriefReady - turn project ideas into structured, actionable briefs",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node --watch server.mjs",
+    "test": "node --test",
+    "check": "node --check server.mjs && node --check src/server/analysis.mjs && node --check src/server/parsers.mjs && node --check src/server/store.mjs && node --check public/app.js"
+  }
+}

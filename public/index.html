@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b1120" />
+  <meta name="description" content="BriefReady turns project ideas into clear, actionable project briefs." />
+  <title>BriefReady — Project clarity, made simple</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><div class="brand-mark">✦</div><div><div class="brand-name">BriefReady</div><div class="brand-tag" data-i18n="tagline">Project clarity, made simple</div></div><button class="icon-button sidebar-close" id="sidebarClose" aria-label="Close menu">×</button></div>
+      <div class="nav-label" data-i18n="workspace">WORKSPACE</div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-item active" data-page="dashboard"><span class="nav-icon">⌂</span><span data-i18n="dashboard">Dashboard</span></button>
+        <button class="nav-item" data-page="projects"><span class="nav-icon">▤</span><span data-i18n="projects">My Projects</span><span class="nav-count" id="projectNavCount">0</span></button>
+        <button class="nav-item" data-page="templates"><span class="nav-icon">▧</span><span data-i18n="templates">Templates</span></button>
+        <button class="nav-item" data-page="insights"><span class="nav-icon">◫</span><span data-i18n="insights">Insights</span></button>
+      </nav>
+      <div class="sidebar-bottom"><div class="sidebar-promo"><div class="promo-icon">✧</div><div class="promo-title">BriefReady</div><p data-i18n="promo">Turn scattered ideas into a plan your team can act on.</p></div><button class="nav-item settings-link" data-page="settings"><span class="nav-icon">⚙</span><span data-i18n="settings">Settings</span></button><div class="sidebar-foot">BriefReady <span>v1.0</span></div></div>
+    </aside>
+    <div class="sidebar-scrim" id="sidebarScrim"></div>
+    <div class="main-shell">
+      <header class="topbar"><div class="topbar-left"><button class="icon-button menu-button" id="menuButton" aria-label="Open navigation">☰</button><div><div class="top-title" id="pageTitle">Dashboard</div><div class="top-subtitle" data-i18n="topSubtitle">Your project workspace</div></div></div><div class="topbar-right"><label class="language-control"><span class="language-globe">◎</span><select id="languageSelect" aria-label="Application language"><option value="en">English</option><option value="ta">தமிழ்</option><option value="hi">हिन्दी</option></select></label><div class="avatar">BR</div></div></header>
+      <main id="mainContent" class="main-content" tabindex="-1"></main>
+      <footer class="app-footer"><span>✦ BriefReady</span><span data-i18n="footer">Project clarity, made simple.</span></footer>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="modal-backdrop hidden" id="modalBackdrop"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-head"><h2 id="modalTitle">Confirm</h2><button class="icon-button" id="modalClose" aria-label="Close">×</button></div><div id="modalBody"></div><div class="modal-actions" id="modalActions"></div></section></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
