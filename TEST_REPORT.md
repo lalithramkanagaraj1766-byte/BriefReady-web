@@ -30,12 +30,13 @@ A local end-to-end API run exercised:
 - Restoring a prior project version.
 - Viewer read/comment permissions and denied write attempts.
 - Agent Smith message persistence and workspace-scoped conversation history.
+- Added Agent Smith language-change command handling: recognized requests to switch to English, Tamil or Hindi update the application language preference, reload translated templates and rerender the current application view (not only the chat response).
 
 The API workflow run completed successfully.
 
 ## Not verified in this environment
 
-- Browser-based visual regression and interactive testing at 320px, 768px and 1440px. The installed headless browser did not complete startup in this environment.
+- Browser-based visual regression and interactive testing at 320px, 768px and 1440px, including a live chat-command language-switch interaction. The installed headless browser did not complete startup in this environment.
 - Live LLM provider responses. No provider API key was configured; deterministic analysis and local assistant fallback are available.
 - Supabase/PostgreSQL migration execution and database-enforced RLS. The included SQL migration is a starting schema/policy foundation and is not connected to the local JSON runtime.
 - Email verification, password-reset email delivery, Google OAuth and email invitations. These require external provider configuration and are not part of local-mode authentication.
