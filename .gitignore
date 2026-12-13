@@ -1,0 +1,10 @@
+node_modules/
+.env
+.DS_Store
+*.log
+data/projects.json
+data/*.tmp
+
+data/accounts.json
+data/assistant.json
+data/backups/

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#090914" />
+  <meta name="description" content="BriefReady turns project ideas into clear, actionable project briefs." />
+  <title>BriefReady — From Idea to Project Brief</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="authGate" class="auth-gate">
+    <div class="auth-decoration auth-decoration-one"></div><div class="auth-decoration auth-decoration-two"></div>
+    <section class="auth-card">
+      <div class="auth-brand"><div class="brand-mark">B</div><div><div class="brand-name">BriefReady</div><div class="brand-tag">From Idea to Project Brief</div></div></div>
+      <div class="auth-kicker">YOUR PROJECT WORKSPACE</div>
+      <h1 id="authTitle">Create your workspace</h1>
+      <p id="authSubtitle">Turn ideas into clear, actionable project briefs.</p>
+      <div class="auth-tabs"><button type="button" class="auth-tab active" data-auth-mode="register">Create account</button><button type="button" class="auth-tab" data-auth-mode="login">Sign in</button></div>
+      <form id="authForm" class="auth-form">
+        <label id="authNameWrap">Your name<input name="name" id="authName" autocomplete="name" placeholder="e.g. Alex Morgan" minlength="2" maxlength="80" required></label>
+        <label>Email address<input name="email" id="authEmail" type="email" autocomplete="email" placeholder="you@company.com" required></label>
+        <label>Password<input name="password" id="authPassword" type="password" autocomplete="new-password" placeholder="At least 10 characters" required></label>
+        <div id="authPasswordHint" class="auth-hint">Use 10+ characters with uppercase, lowercase and a number.</div>
+        <p id="authError" class="auth-error" role="alert"></p>
+        <button class="btn btn-primary auth-submit" id="authSubmit" type="submit">Create secure workspace <span>→</span></button>
+      </form>
+      <p class="auth-footnote">Local workspace mode · Your projects are separated by account on this server.</p>
+    </section>
+  </div>
+
+  <div class="app-shell hidden" id="appShell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><div class="brand-mark">B</div><div><div class="brand-name">BriefReady</div><div class="brand-tag" data-i18n="tagline">From Idea to Project Brief</div></div><button class="icon-button sidebar-close" id="sidebarClose" aria-label="Close menu">×</button></div>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-item active" data-page="dashboard"><span class="nav-icon">⌂</span><span>Dashboard</span></button>
+        <button class="nav-item" data-page="newbrief"><span class="nav-icon">＋</span><span>New Brief</span></button>
+        <button class="nav-item" data-page="projects"><span class="nav-icon">▤</span><span>My Projects</span><span class="nav-count" id="projectNavCount">0</span></button>
+        <button class="nav-item" data-page="templates"><span class="nav-icon">▧</span><span>Templates</span></button>
+        <button class="nav-item" data-page="submissions"><span class="nav-icon">➤</span><span>Submissions & Reviews</span></button>
+        <button class="nav-item" data-page="insights"><span class="nav-icon">▥</span><span>Reports & Analytics</span></button>
+      </nav>
+      <div class="nav-label nav-label-spaced">COLLABORATION</div>
+      <nav class="nav-list"><button class="nav-item" data-page="team"><span class="nav-icon">♧</span><span>Team / Workspace</span></button></nav>
+      <div class="sidebar-bottom">
+        <div class="workspace-mini"><div class="workspace-mini-icon">▱</div><div class="workspace-mini-copy"><strong id="workspaceName">My Workspace</strong><span id="workspaceRole">Owner workspace</span></div><span class="online-dot"></span></div>
+        <button class="nav-item settings-link" data-page="settings"><span class="nav-icon">⚙</span><span>Settings</span></button>
+        <div class="sidebar-foot"><span>BriefReady</span><span>v2.0</span></div>
+      </div>
+    </aside>
+    <div class="sidebar-scrim" id="sidebarScrim"></div>
+    <div class="main-shell">
+      <header class="topbar">
+        <div class="topbar-left"><button class="icon-button menu-button" id="menuButton" aria-label="Open navigation">☰</button><div><div class="top-title" id="pageTitle">Dashboard</div><div class="top-subtitle" id="topSubtitle">Your project workspace</div></div></div>
+        <div class="topbar-right">
+          <label class="global-search"><span>⌕</span><input id="globalSearch" placeholder="Search projects, briefs, templates..." aria-label="Search BriefReady"></label>
+          <button class="icon-button notification-button" id="notificationsButton" aria-label="Notifications">♧<i></i></button>
+          <button class="icon-button theme-toggle" id="themeToggle" aria-label="Switch theme" title="Switch theme">☼</button>
+          <label class="language-control"><select id="languageSelect" aria-label="Application language"><option value="en">EN</option><option value="ta">தமிழ்</option><option value="hi">हिन्दी</option></select></label>
+          <button class="profile-button" id="profileButton"><span class="avatar" id="avatarInitials">BR</span><span class="profile-copy"><strong id="profileName">Workspace user</strong><small id="profileWorkspace">BriefReady</small></span><span class="profile-chevron">⌄</span></button>
+          <div class="profile-menu hidden" id="profileMenu"><button data-action="profile-settings">Account settings</button><button data-action="logout">Sign out</button></div>
+        </div>
+      </header>
+      <main id="mainContent" class="main-content" tabindex="-1"></main>
+      <footer class="app-footer"><span>✦ BriefReady</span><span>Project clarity, built with intelligence.</span></footer>
+    </div>
+  </div>
+
+  <div class="assistant-dock hidden" id="assistantDock">
+    <section class="assistant-panel hidden" id="assistantPanel" aria-label="Agent Smith assistant">
+      <header class="assistant-head"><div class="assistant-avatar">✦</div><div><strong>Agent Smith</strong><small><i></i> BriefReady project assistant</small></div><button id="assistantClose" class="icon-button" aria-label="Close assistant">×</button></header>
+      <div class="assistant-context" id="assistantContext">Ready to help with your project</div>
+      <div class="assistant-messages" id="assistantMessages"><div class="assistant-message agent-message">Hello! I’m Agent Smith. I can help identify gaps, clarify requirements and explore useful ideas for your project.</div></div>
+      <form class="assistant-compose" id="assistantForm"><textarea id="assistantInput" rows="2" maxlength="6000" placeholder="Ask Agent Smith about your project..."></textarea><button type="submit" aria-label="Send message">↑</button></form>
+      <div class="assistant-foot">Suggestions are not added to your brief without your approval.</div>
+    </section>
+    <button class="assistant-fab" id="assistantFab" aria-label="Open Agent Smith"><span>✦</span><i></i></button>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="modal-backdrop hidden" id="modalBackdrop"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-head"><h2 id="modalTitle">Confirm</h2><button class="icon-button" id="modalClose" aria-label="Close">×</button></div><div id="modalBody"></div><div class="modal-actions" id="modalActions"></div></section></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
